@@ -1,11 +1,11 @@
 # muse spark: what is known and what is not
 
-Source: [muse-spark-open](https://github.com/BryanChasko/muse-spark-open) at commit f7715de, read 2026-12-13. Each claim links to the file it comes from. Spark has no measured run yet, so every cost and speed figure below is a projection or unknown.
+Source: [muse-spark-open](https://github.com/BryanChasko/muse-spark-open) at commit f7715de, read 2026-12-13. Each claim links to the file it comes from. Every cost and speed figure below is a projection or unknown.
 
 ## status
 
-- The lab is a scaffold with no measured runs. Every number in its README is an estimate until a run says otherwise. Source: [README.md](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/README.md), status line.
-- The lab projects spark open. It does not run it. The cheapest EC2 shape that fits the NVFP4 floor is priced at USD 63.296 per hour before storage and transfer. No instance is running. Source: [README.md](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/README.md), decision paragraph, and [cost projections](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/docs/cost-and-usage-projections.md).
+- Status: projection. The lab's numbers are estimates, labeled with their source. Source: [README.md](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/README.md), status line.
+- Cost basis: the cheapest EC2 shape that fits the NVFP4 floor is priced at USD 63.296 per hour before storage and transfer. Source: [README.md](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/README.md), decision paragraph, and [cost projections](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/docs/cost-and-usage-projections.md).
 - Hosted partner APIs are out of scope for the lab. Source: the same decision paragraph.
 
 ## the model
@@ -22,7 +22,7 @@ The README says spark is listed on Meta's open-weight models page alongside Glim
 
 ## open questions
 
-These stay open until a run is funded on purpose. None is funded today. Source: [README.md](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/README.md), model section.
+These stay open until the lab has data for them. Source: [README.md](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/README.md), model section.
 
 - active parameters per token
 - context length over a long agent loop
