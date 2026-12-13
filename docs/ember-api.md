@@ -1,0 +1,58 @@
+# muse ember api procedure
+
+Source: Meta Model Cookbook, `08_muse_ember/` (https://github.com/meta-models/meta-model-cookbook) and the run notes in https://github.com/chasko-labs/muse-ember-buddy-loop (docs/LESSONS.md). Numbers below come from those sources. Where a value is our own measurement, it says so.
+
+## setup
+
+- The Model API is OpenAI-compatible.
+- Base URL: `MODEL_API_BASE`, default `https://api.meta.ai/v1`.
+- Key: `MODEL_API_KEY`. Muse Code reads `META_API_KEY` or runs `muse login`.
+- Model id: `EMBER_MODEL`, for example `muse-ember-1.1` (cookbook default) or `muse-ember-1.0`.
+- Store the key in the environment or the secret store. Never in a file in the repo.
+
+## the pattern
+
+1. Sample first. Run about 32 items through the model and read the answers before you fan out.
+2. Write one script that sends the work in batches. Use 8 items per request and 512 px images. Use `minimal` reasoning effort for captions and triage. Use `high` or `max` only for judging that decides a result.
+3. Fan out with a bounded worker count. Our team limit measured 60 requests a minute, not the 3,000 listed in the docs (our measurement, from `x-ratelimit-remaining-requests`). Eight workers hit 429 responses; retries with backoff cleared them.
+4. Put a deterministic gate after every stage. Count the outputs, fail when a row is missing, and log every call with its token counts.
+
+## retries and errors
+
+- 429: wait for `Retry-After` when present. Otherwise back off from 5 s, doubling to 60 s, with jitter. Cap at 8 tries.
+- 408 and 409: retry like 429.
+- Other 4xx (for example 400): do not retry. A bad request fails the same way every time.
+- A failed call is still a row in the trace. A missing trace is a gap, not a pass.
+
+## structured output
+
+- Send `response_format` with a json_schema. Decoding is then constrained, and the reply parses on the first call. Our runs stopped repairing malformed JSON after this change.
+- Ask for an exact item count in the schema, for example 8 items for an 8-photo batch, and match replies to inputs by file name, not by position.
+
+## caching
+
+- Put the same reference content first in every request, and set `prompt_cache_key`. In our run, the second call served 429 of 431 input tokens from cache (our measurement).
+
+## muse code runs with subagents
+
+The cookbook runs Muse Code with Muse Ember as the main agent and workers (`08_muse_ember/02_organizing_images_with_subagents/run.sh`). The flags it passes:
+
+- `--model muse-ember-1.1 --reasoning-effort high` for the main agent.
+- `--agents` with a generic ember-worker at low effort and a 20-turn limit.
+- `agents.execution_capacity=17` for 16 workers and the main agent.
+- `run.workflow_trigger_mode="off"`.
+- `provider_retry.*` to retry a busy endpoint after 2 to 4 seconds.
+- `--parallel-tool-calls` so the main agent can start all workers in one step.
+- `--yolo` auto-approves shell commands. Run it only in a folder you can rebuild, and only with a key you can share with the agents.
+
+The cookbook's reference run: 10,000 photos, 1,251 Ember requests, 2.97M input and 0.67M output tokens for the photo work (cookbook figures). Without the three settings (8 photos, 512 px, minimal effort), the same job sent 11,477 requests.
+
+## cost
+
+- Token counts are in the cookbook. Dollar figures depend on plan and credit. Our ember run recorded $0.58 of $10.37 credit for 769 minimal-effort calls (our ledger).
+
+## recipes to copy from
+
+- `01_python_to_rust`: one agent, `max` reasoning effort, builds a lexer and ports 16 lexers.
+- `02_organizing_images_with_subagents`: the fan-out pattern above.
+- `03_find_the_one_photo`: describe once, then query the whole library in one prompt.
