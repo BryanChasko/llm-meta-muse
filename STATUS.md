@@ -2,7 +2,7 @@
 
 ## 2026-12-13 created
 
-- repo: https://github.com/BryanChasko/meta-muse, private. made public only after bryan says so, with the same sanitize pass ergo got.
+- repo: https://github.com/BryanChasko/meta-muse, public since 2026-12-13 after the sanitize scan (gitleaks clean, no account ids, ips, emails or private hosts in the tree or history).
 - README index: ember, glimmer, spark, wonder, and the public muse repos. wonder has no repo yet.
 - docs/ember-api.md: the cookbook procedure (meta-models/meta-model-cookbook, 08_muse_ember) plus our run lessons from muse-ember-buddy-loop. measured values are marked as ours.
 
