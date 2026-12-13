@@ -31,3 +31,7 @@ Index and procedures for the Meta Muse models we use: Glimmer, Ember, Spark and 
 ## public site
 
 The bryanchasko.com/meta-muse page is not built yet. The bryanchasko.com/ergo page is the model.
+
+## checks
+
+- `python3 scripts/check_links.py`: fetches every http(s) link in README.md, STATUS.md and docs/. Exits 1 on any non-200.
