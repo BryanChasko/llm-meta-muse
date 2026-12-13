@@ -19,7 +19,7 @@ Source: [Models](https://dev.meta.ai/docs/models) and the [docs index](https://d
 - Endpoints: Responses (`POST /v1/responses`), Chat Completions and Messages. The request body is the same as Muse Spark, so switching models is a model id change.
 - Mode: Standard mode only on Model API.
 - Catalog check: `GET /v1/models` lists the models your key can use. Run it once per session to confirm `muse-ember-1.1` is enabled.
-- Rate limits: the docs point to a "Pricing and rate limits" page. The URLs we tried returned 404, so no per-minute limit for 1.1 is confirmed from the docs. Until it is, use the 4-worker start and back off on 429 from the procedure above. The 60 requests a minute figure below is our measurement on 1.0, not a documented limit.
+- Rate limits: the docs point to a "Pricing and rate limits" page. The URLs we tried returned 404, so no per-minute limit for 1.1 is confirmed from the docs. Until it is, start with 4 workers, back off on 429 with `Retry-After` or a jittered delay, and raise the count only after a documented limit supports it. The 60 requests a minute figure below is our measurement on 1.0, not a documented limit.
 
 Example, the Responses call from the docs (curl, with the key from the environment):
 
