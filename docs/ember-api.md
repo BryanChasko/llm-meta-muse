@@ -7,8 +7,28 @@ Source: Meta Model Cookbook, `08_muse_ember/` (https://github.com/meta-models/me
 - The Model API is OpenAI-compatible.
 - Base URL: `MODEL_API_BASE`, default `https://api.meta.ai/v1`.
 - Key: `MODEL_API_KEY`. Muse Code reads `META_API_KEY` or runs `muse login`.
-- Model id: `EMBER_MODEL`, for example `muse-ember-1.1` (cookbook default) or `muse-ember-1.0`.
+- Model id: `EMBER_MODEL`, for example `muse-ember-1.1` (cookbook default) or `muse-ember-1.0`. Muse Ember 1.1 is the version Meta recommends for new work.
 - Store the key in the environment or the secret store. Never in a file in the repo.
+
+## muse ember 1.1 facts (meta model api docs)
+
+Source: [Models](https://dev.meta.ai/docs/models) and the [docs index](https://dev.meta.ai/docs), read 2026-12-13.
+
+- Context window: 1,048,576 tokens. Max output: 524,288 tokens.
+- Input: text, image, video, audio, PDF. Output: text.
+- Endpoints: Responses (`POST /v1/responses`), Chat Completions and Messages. The request body is the same as Muse Spark, so switching models is a model id change.
+- Mode: Standard mode only on Model API.
+- Catalog check: `GET /v1/models` lists the models your key can use. Run it once per session to confirm `muse-ember-1.1` is enabled.
+- Rate limits: the docs point to a "Pricing and rate limits" page. The URLs we tried returned 404, so no per-minute limit for 1.1 is confirmed from the docs. Until it is, start with 4 workers, back off on 429 with `Retry-After` or a jittered delay, and raise the count only after a documented limit supports it. The 60 requests a minute figure below is our measurement on 1.0, not a documented limit.
+
+Example, the Responses call from the docs (curl, with the key from the environment):
+
+```bash
+curl -X POST "https://api.meta.ai/v1/responses" \
+  -H "Authorization: Bearer $MODEL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "muse-ember-1.1", "input": "<prompt>"}'
+```
 
 ## the pattern
 
