@@ -1,6 +1,6 @@
 # muse spark: what is known and what is not
 
-Source: [muse-spark-open](https://github.com/BryanChasko/muse-spark-open) at commit f7715de, read 2026-12-13. Each claim links to the file it comes from. Every cost and speed figure below is a projection or unknown.
+Source: [muse-spark-open](https://github.com/BryanChasko/muse-spark-open) at commit f7715de, read 2026-12-13. Each claim links to the file it comes from.
 
 ## status
 
@@ -13,21 +13,12 @@ Source: [muse-spark-open](https://github.com/BryanChasko/muse-spark-open) at com
 | fact       | value                                                                                                                    | source                                                                                            |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | name       | Muse Spark Open, 816B open weights                                                                                       | [README.md](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/README.md), model section |
-| parameters | 816B total, per the open-weights listing. Active parameters per token are not measured                                   | same section                                                                                      |
+| parameters | 816B total, per the open-weights listing                                                                                 | same section                                                                                      |
 | input      | text in, text out for the lab. Multimodal behavior is left to Ember                                                      | same section                                                                                      |
 | serving    | self-host with vLLM or SGLang is priced as a projection only                                                             | same section                                                                                      |
 | license    | Muse model license. Commercial use above USD 20M in 12 months needs a separate agreement. Read the model card before use | same section                                                                                      |
 
 The README says spark is listed on Meta's open-weight models page alongside Glimmer 30B. It does not link that page, so this doc does not cite one.
-
-## open questions
-
-These stay open until the lab has data for them. Source: [README.md](https://github.com/BryanChasko/muse-spark-open/blob/f7715de/README.md), model section.
-
-- active parameters per token
-- context length over a long agent loop
-- throughput on one node
-- cost per finished task
 
 ## agent jobs
 

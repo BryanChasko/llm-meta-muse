@@ -1,6 +1,6 @@
 # muse glimmer: how to run it
 
-Source: [muse-glimmer-open](https://github.com/BryanChasko/muse-glimmer-open) at commit 09dffc6, read 2026-12-13. Each claim links to the file it comes from. Figures marked "not measured" have no run behind them yet.
+Source: [muse-glimmer-open](https://github.com/BryanChasko/muse-glimmer-open) at commit 09dffc6, read 2026-12-13. Each claim links to the file it comes from.
 
 ## the model
 
@@ -30,11 +30,6 @@ A job ends when the model calls `finish`, or when it reaches its turn limit. Onl
 
 - `bin/check` runs ruff format, ruff check, pytest, the runlog check and shellcheck. It makes no live model calls. Source: [README.md](https://github.com/BryanChasko/muse-glimmer-open/blob/09dffc6/README.md), section "what is here".
 - Run logs are in `runs/`, with ledger files `calls.jsonl` and `tasks.jsonl`. Source: the same section.
-
-## limits and open questions
-
-- Open questions the lab has not closed: throughput on one ROCm node, context that holds up over a long agent loop, and cost per finished task compared with hosted models. Source: [README.md](https://github.com/BryanChasko/muse-glimmer-open/blob/09dffc6/README.md), section "the model".
-- Cost and GPU memory: not measured. The lab keeps these null until a run records them. Source: [README.md](https://github.com/BryanChasko/muse-glimmer-open/blob/09dffc6/README.md), status line.
 
 ## sources
 
